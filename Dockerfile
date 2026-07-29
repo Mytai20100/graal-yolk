@@ -1,7 +1,7 @@
 ARG JAVA_VERSION=21
 FROM ghcr.io/graalvm/jdk-community:${JAVA_VERSION}
 
-LABEL author="Custom" maintainer="you@example.com"
+LABEL author="Custom" maintainer="mytai20100"
 LABEL org.opencontainers.image.source="https://github.com/graalvm/container"
 LABEL org.opencontainers.image.licenses=GFTC
 
@@ -29,6 +29,8 @@ RUN microdnf update -y \
         glibc-langpack-en \
         glibc-langpack-vi \
     && microdnf clean all \
+    && ln -sf /usr/lib64/libnuma.so.1 /usr/lib64/libnuma.so \
+    && ldconfig \
     && ARCH=$(uname -m) \
     && if [ "$ARCH" = "aarch64" ]; then TINI_ARCH="arm64"; else TINI_ARCH="amd64"; fi \
     && curl -fsSL -o /usr/bin/tini "https://github.com/krallin/tini/releases/download/v0.19.0/tini-${TINI_ARCH}" \
