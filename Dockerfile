@@ -24,11 +24,20 @@ RUN microdnf update -y \
         zip \
         unzip \
         shadow-utils \
+        numactl \
+        numactl-libs \
+        glibc-langpack-en \
+        glibc-langpack-vi \
     && microdnf clean all \
     && ARCH=$(uname -m) \
     && if [ "$ARCH" = "aarch64" ]; then TINI_ARCH="arm64"; else TINI_ARCH="amd64"; fi \
     && curl -fsSL -o /usr/bin/tini "https://github.com/krallin/tini/releases/download/v0.19.0/tini-${TINI_ARCH}" \
     && chmod +x /usr/bin/tini
+
+# UTF-8 locale so plugin/console output (e.g. Vietnamese) doesn't render as mojibake
+ENV LANG=en_US.UTF-8 \
+    LC_ALL=en_US.UTF-8 \
+    LANGUAGE=en_US:en
 
 # Pterodactyl/FeatherPanel requires a user named "container" with home /home/container
 RUN useradd -m -d /home/container -s /bin/bash container
